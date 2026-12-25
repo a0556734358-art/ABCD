@@ -1,0 +1,12 @@
+<!DOCTYPE html><html dir="rtl" lang="he"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>דמי השכמה • חדר 304</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091627;color:#fffbed;font:20px Arial;text-align:center}main,video,section{position:fixed;inset:0;width:100%;height:100%}video{object-fit:contain}section{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#07182c30,#07182cbf 42%,#07182c 99%)}section[hidden]{display:none}
+h1{font-size:clamp(48px,10vw,148px);letter-spacing:-.05em;margin:0 0 3vh;text-shadow:0 7px #0005;line-height:1.1}span{display:inline-block;background:#5bf6d0;color:#041f26;transform:rotate(4deg);font-weight:bold;padding:.38em 1.2em;border-radius:5px}button{border:0;background:#ffca47;color:#101c2b;font:bold clamp(20px,2.4vw,36px) Arial;border-radius:99px;padding:.65em 1.5em;cursor:pointer}button:hover{background:#ffe59d}p{margin:2vh 0;font-size:clamp(14px,1.5vw,22px)}#info{display:none;padding:14px;background:#17283d}a{color:#52f5ce}
+</style><main><video controls preload="auto" playsinline src="WakeUp.mp4"></video><section><span>קומדיה מחדר 304</span><h1>דמי השכמה</h1><button>▶  הפעלה במסך מלא</button><p>דקה אחת • קומיקס עם מוזיקה וכתוביות בעברית</p><p id="info">יש לחלץ את שני הקבצים לאותה תיקייה. אפשר גם לפתוח את <a href="WakeUp.mp4">WakeUp.mp4</a> ישירות.</p></section></main>
+<script>
+const v=document.querySelector("video"),panel=document.querySelector("section"),b=document.querySelector("button");
+function error(){document.querySelector('#info').style.display='block';panel.hidden=false}
+v.onerror=error;if(v.error)error();
+b.onclick=()=>{if(!document.fullscreenElement&&document.querySelector('main').requestFullscreen)document.querySelector('main').requestFullscreen().catch(()=>{});v.play().catch(error)};
+v.onplaying=()=>panel.hidden=true;v.onended=()=>{panel.hidden=false;b.textContent='↻  עוד פעם';v.currentTime=0};
+</script></html>
